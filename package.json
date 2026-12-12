@@ -1,0 +1,37 @@
+{
+  "name": "shopops-ecommerce",
+  "version": "1.0.0",
+  "description": "ShopOps is an e-commerce management application designed to simulate the daily operations of a small Italian business selling products through its own website and Amazon.  The application combines a customer-facing storefront with an administration dashboard.",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MasoumehTafvizi/shopops-ecommerce.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MasoumehTafvizi/shopops-ecommerce/issues"
+  },
+  "homepage": "https://github.com/MasoumehTafvizi/shopops-ecommerce#readme",
+  "dependencies": {
+    "@element-plus/nuxt": "^1.2.1",
+    "element-plus": "^2.14.9",
+    "nuxt": "^4.7.1",
+    "papaparse": "^5.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@parcel/watcher": "^2.6.0"
+  },
+  "private": true
+}
