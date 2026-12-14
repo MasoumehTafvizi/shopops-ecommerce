@@ -1,0 +1,5 @@
+sku,name,slug,category,description,price,stock,image,imageAlt,status
+CAS-014,Tazza in ceramica blu,tazza-in-ceramica-blu,Cucina,Tazza blu da 350 ml per caffè e tè.,14.90,20,/images/placeholder.svg,,published
+CAS-015,Vassoio in bambù,vassoio-in-bambu,Cucina,Vassoio elegante in bambù per la cucina.,22.90,15,/images/placeholder.svg,,draft
+CAS-001,Tazza bianca duplicata,tazza-bianca-duplicata,Cucina,Prodotto con SKU duplicato.,12.90,10,/images/placeholder.svg,,published
+CAS-016,Vaso decorativo rosa,vaso-decorativo-rosa,Decorazione,Vaso decorativo con valori non validi.,-10.00,-5,/images/placeholder.svg,,published

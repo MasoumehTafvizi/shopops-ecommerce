@@ -78,6 +78,37 @@ export function useProducts() {
     })
   }
 
+
+  function importProducts(newProducts) {
+    if (!import.meta.client) {
+      throw new Error('CSV import must run in the browser.')
+    }
+
+    if (!newProducts.length) {
+      return 0
+    }
+
+    const importedProducts = newProducts.map(product => ({
+      ...product,
+      id: crypto.randomUUID()
+    }))
+
+    const updatedProducts = [
+      ...products.value,
+      ...importedProducts
+    ]
+
+    localStorage.setItem(
+      'shopops-products',
+      JSON.stringify(updatedProducts)
+    )
+
+    products.value = updatedProducts
+
+    return importedProducts.length
+  }
+
+  
   return {
     products,
     publishedProducts,
@@ -85,6 +116,8 @@ export function useProducts() {
     loadProducts,
     addProduct,
     updateProduct,
-    archiveProduct
+    archiveProduct,
+    importProducts
   }
+
 }
