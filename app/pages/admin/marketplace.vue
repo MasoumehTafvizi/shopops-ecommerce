@@ -429,91 +429,70 @@ function saveListing(status) {
 
       <!-- FILTERS -->
 
-      <div class="filter-bar">
+      
+      <el-form
+        class="filter-bar"
+        label-position="top"
+        @submit.prevent
+      >
 
-        <div class="filter-field">
-
-          <label for="marketplace-search">
-            Search
-          </label>
-
+        <!-- Search filter -->
+        <el-form-item
+          label="Search"
+          class="filter-field"
+        >
           <el-input
             id="marketplace-search"
+            name="marketplace-search"
             v-model="search"
+            aria-label="Search"
             placeholder="Search name, SKU or ASIN..."
             :prefix-icon="Search"
             clearable
           />
+        </el-form-item>
 
-        </div>
-
-        <div class="filter-field">
-
-          <label for="listing-status">
-            Listing Status
-          </label>
-
+        <!-- Listing status filter -->
+        <el-form-item
+          label="Listing Status"
+          class="filter-field"
+        >
           <el-select
             id="listing-status"
+            name="listing-status"
             v-model="selectedStatus"
+            aria-label="Listing Status"
             placeholder="All Statuses"
           >
-
-            <el-option
-              label="All Statuses"
-              value=""
-            />
-
-            <el-option
-              label="Ready"
-              value="ready"
-            />
-
-            <el-option
-              label="Draft"
-              value="draft"
-            />
-
+            <el-option label="All Statuses" value="" />
+            <el-option label="Ready" value="ready" />
+            <el-option label="Draft" value="draft" />
           </el-select>
+        </el-form-item>
 
-        </div>
-
-        <div class="filter-field">
-
-          <label for="fulfillment-filter">
-            Fulfillment Method
-          </label>
-
+        <!-- Fulfillment method filter -->
+        <el-form-item
+          label="Fulfillment Method"
+          class="filter-field"
+        >
           <el-select
             id="fulfillment-filter"
+            name="fulfillment-filter"
             v-model="selectedMethod"
+            aria-label="Fulfillment Method"
             placeholder="All Methods"
           >
-
-            <el-option
-              label="All Methods"
-              value=""
-            />
-
-            <el-option
-              label="FBA"
-              value="FBA"
-            />
-
-            <el-option
-              label="FBM"
-              value="FBM"
-            />
-
+            <el-option label="All Methods" value="" />
+            <el-option label="FBA" value="FBA" />
+            <el-option label="FBM" value="FBM" />
             <el-option
               label="Not Assigned"
               value="unassigned"
             />
-
           </el-select>
+        </el-form-item>
 
-        </div>
-
+        <!-- Reset filters -->
         <el-button
           :icon="RefreshLeft"
           class="reset-button"
@@ -522,7 +501,8 @@ function saveListing(status) {
           Reset
         </el-button>
 
-      </div>
+      </el-form>
+
 
       <p class="results-count">
         {{ filteredProducts.length }}
@@ -1106,10 +1086,9 @@ function saveListing(status) {
 }
 
 .filter-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   min-width: 0;
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .filter-field label {
@@ -1117,6 +1096,14 @@ function saveListing(status) {
   font-weight: 600;
   color: #233449;
   line-height: 20px;
+}
+
+.filter-field :deep(.el-form-item__label) {
+  font-size: 13px;
+  font-weight: 600;
+  color: #233449;
+  line-height: 20px;
+  margin-bottom: 8px;
 }
 
 .filter-field .el-input,

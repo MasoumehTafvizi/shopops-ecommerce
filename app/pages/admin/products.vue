@@ -376,108 +376,125 @@ async function handleRestore(product) {
 
     <el-card shadow="never" class="table-card">
 
-      <div class="filter-bar">
+    <el-form
+      class="filter-bar"
+      label-position="top"
+      @submit.prevent
+    >
 
-        <!-- Search filter -->
-        <div class="filter-field search-field">
-          <label for="product-search">Search</label>
+      <!-- Search filter -->
+      <el-form-item
+        label="Search"
+        class="filter-field search-field"
+      >
+        <el-input
+          id="product-search"
+          name="product-search"
+          v-model="search"
+          aria-label="Search products"
+          placeholder="Search name or SKU..."
+          :prefix-icon="Search"
+          clearable
+        />
+      </el-form-item>
 
-          <el-input
-            id="product-search"
-            v-model="search"
-            placeholder="Search name or SKU..."
-            :prefix-icon="Search"
-            clearable
-          />
-        </div>
-
-        <!-- Category filter -->
-        <div class="filter-field">
-          <label for="category-filter">Category</label>
-
-          <el-select
-            id="category-filter"
-            v-model="selectedCategory"
-            placeholder="All Categories"
-          >
-            <el-option
-              label="All Categories"
-              value=""
-            />
-
-            <el-option
-              v-for="category in categories"
-              :key="category"
-              :label="category"
-              :value="category"
-            />
-          </el-select>
-        </div>
-
-        <!-- Publication status filter -->
-        <div class="filter-field">
-          <label for="status-filter">Publication Status</label>
-
-          <el-select
-            id="status-filter"
-            v-model="selectedStatus"
-            placeholder="All Statuses"
-          >
-            <el-option
-              label="All Statuses"
-              value=""
-            />
-
-            <el-option
-              v-for="status in productStatuses"
-              :key="status"
-              :label="capitalize(status)"
-              :value="status"
-            />
-          </el-select>
-        </div>
-
-        <!-- Inventory filter -->
-        <div class="filter-field">
-          <label for="stock-filter">Inventory Status</label>
-
-          <el-select
-            id="stock-filter"
-            v-model="selectedStock"
-            placeholder="All Stock Levels"
-          >
-            <el-option
-              label="All Stock Levels"
-              value=""
-            />
-
-            <el-option
-              label="In Stock"
-              value="in-stock"
-            />
-
-            <el-option
-              label="Low Stock"
-              value="low-stock"
-            />
-
-            <el-option
-              label="Out of Stock"
-              value="out-of-stock"
-            />
-          </el-select>
-        </div>
-
-        <!-- Reset filters -->
-        <el-button
-          :icon="RefreshLeft"
-          class="reset-filter-button"
-          @click="resetFilters"
+      <!-- Category filter -->
+      <el-form-item
+        label="Category"
+        class="filter-field"
+      >
+        <el-select
+          id="category-filter"
+          name="category-filter"
+          v-model="selectedCategory"
+          aria-label="Category"
+          placeholder="All Categories"
         >
-          Reset
-        </el-button>
+          <el-option
+            label="All Categories"
+            value=""
+          />
 
-      </div>
+          <el-option
+            v-for="category in categories"
+            :key="category"
+            :label="category"
+            :value="category"
+          />
+        </el-select>
+      </el-form-item>
+
+      <!-- Publication status filter -->
+      <el-form-item
+        label="Publication Status"
+        class="filter-field"
+      >
+        <el-select
+          id="status-filter"
+          name="status-filter"
+          v-model="selectedStatus"
+          aria-label="Publication Status"
+          placeholder="All Statuses"
+        >
+          <el-option
+            label="All Statuses"
+            value=""
+          />
+
+          <el-option
+            v-for="status in productStatuses"
+            :key="status"
+            :label="capitalize(status)"
+            :value="status"
+          />
+        </el-select>
+      </el-form-item>
+
+      <!-- Inventory status filter -->
+      <el-form-item
+        label="Inventory Status"
+        class="filter-field"
+      >
+        <el-select
+          id="stock-filter"
+          name="stock-filter"
+          v-model="selectedStock"
+          aria-label="Inventory Status"
+          placeholder="All Stock Levels"
+        >
+          <el-option
+            label="All Stock Levels"
+            value=""
+          />
+
+          <el-option
+            label="In Stock"
+            value="in-stock"
+          />
+
+          <el-option
+            label="Low Stock"
+            value="low-stock"
+          />
+
+          <el-option
+            label="Out of Stock"
+            value="out-of-stock"
+          />
+        </el-select>
+      </el-form-item>
+
+      <!-- Reset filters -->
+      <el-button
+        :icon="RefreshLeft"
+        class="reset-filter-button"
+        @click="resetFilters"
+      >
+        Reset
+      </el-button>
+
+    </el-form>
+
 
 
       <!-- RESULTS COUNT -->
@@ -760,12 +777,19 @@ async function handleRestore(product) {
 }
 
 .filter-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   min-width: 0;
   width: 100%;
+  margin-bottom: 0;
 }
+
+.filter-field :deep(.el-form-item__label) {
+  font-size: 13px;
+  font-weight: 600;
+  color: #233449;
+  line-height: 20px;
+  margin-bottom: 8px;
+}
+
 
 .filter-field label {
   font-size: 13px;
