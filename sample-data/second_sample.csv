@@ -1,2 +1,3 @@
-sku;name;category;price;stock
-CAS-022;Tazza rosa;Cucina;14,90;25
+sku,name,category,price,stock,status
+CAS-030,Cestino decorativo,Casa,19.90,10,draft
+CAS-031,Piatto in ceramica blu,Cucina,16.90,3,published
