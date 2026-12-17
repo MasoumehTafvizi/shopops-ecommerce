@@ -8,7 +8,7 @@ node_modules/
 .nitro/
 .cache/
 .data/
-dist/
+dist
 
 # Node.js dependencies
 node_modules/
