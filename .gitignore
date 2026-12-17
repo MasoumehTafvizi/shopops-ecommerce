@@ -1,4 +1,7 @@
 
+# Dependencies
+node_modules/
+
 # Nuxt generated files
 .nuxt/
 .output/
@@ -12,6 +15,7 @@ node_modules/
 
 # Logs
 *.log
+npm-debug.log*
 
 # Environment variables
 .env
@@ -29,3 +33,9 @@ node_modules/
 
 # Testing
 coverage/
+
+# Vercel
+.vercel/
+
+# System files
+.DS_Store

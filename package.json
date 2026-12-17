@@ -10,6 +10,9 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
+  "engines": {
+    "node": "24.x"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MasoumehTafvizi/shopops-ecommerce.git"
@@ -34,5 +37,10 @@
   "devDependencies": {
     "@parcel/watcher": "^2.6.0"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "archiver": {
+      "readdir-glob": "4.0.0"
+    }
+  }
 }
