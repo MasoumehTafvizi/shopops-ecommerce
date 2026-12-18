@@ -13,6 +13,10 @@ storefront, with an English-language administration dashboard.
 - [Storefront](https://casademoitalia.vercel.app)
 - [Admin Dashboard](https://casademoitalia.vercel.app/admin)
 
+## Video Demonstration
+
+Watch a short walkthrough of CasaDemo Italia.
+
 ## Features
 
 ### Customer Storefront
