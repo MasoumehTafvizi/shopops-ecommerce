@@ -102,6 +102,9 @@ function handleImageError(event) {
   border-radius: 12px;
   overflow: hidden;
   transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .product-card:hover {
@@ -119,6 +122,9 @@ function handleImageError(event) {
 
 .product-content {
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .product-category {
@@ -168,6 +174,7 @@ function handleImageError(event) {
   border-radius: 6px;
   text-decoration: none;
   transition: background 0.2s;
+  margin-top: auto;
 }
 
 .product-button:hover {

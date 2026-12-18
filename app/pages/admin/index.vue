@@ -1,4 +1,3 @@
-
 <script setup>
 import {
   Box,
@@ -405,7 +404,9 @@ const quickActions = [
 
           <div class="overview-label">
             <span>{{ item.label }}</span>
-            <strong>{{ item.count }} products</strong>
+            <strong>
+              {{ item.count }} {{ item.count === 1 ? 'product' : 'products' }}
+            </strong>
           </div>
 
           <el-progress
@@ -433,7 +434,9 @@ const quickActions = [
 
           <div class="overview-label">
             <span>{{ item.label }}</span>
-            <strong>{{ item.count }} products</strong>
+            <strong>
+              {{ item.count }} {{ item.count === 1 ? 'product' : 'products' }}
+            </strong>
           </div>
 
           <el-progress
@@ -683,7 +686,7 @@ const quickActions = [
           <span>{{ category.name }}</span>
 
           <strong>
-            {{ category.count }} products
+            {{ category.count }} {{ category.count === 1 ? 'product' : 'products' }}
           </strong>
 
         </div>
@@ -714,7 +717,7 @@ const quickActions = [
               ? 'warning'
               : 'success'"
           >
-            {{ inventoryAlerts.length }} products
+            {{ inventoryAlerts.length }} {{ inventoryAlerts.length === 1 ? 'product' : 'products' }}
           </el-tag>
 
         </div>
