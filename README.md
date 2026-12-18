@@ -1,4 +1,3 @@
-
 # ShopOps — E-commerce Management Dashboard
 
 ShopOps is a portfolio project designed to simulate the daily
@@ -16,6 +15,8 @@ storefront, with an English-language administration dashboard.
 ## Video Demonstration
 
 Watch a short walkthrough of CasaDemo Italia.
+
+https://github.com/user-attachments/assets/1b8af4d3-4250-4ff7-a5ec-254a8f1fb190
 
 ## Features
 
