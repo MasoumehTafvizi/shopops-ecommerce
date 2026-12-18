@@ -93,6 +93,14 @@ storefront, with an English-language administration dashboard.
 
 ## Local Installation
 
+### Prerequisites
+
+- Node.js 24.x
+- npm
+- Git
+
+### Installation
+
 Clone the repository:
 
 ```bash
@@ -112,7 +120,9 @@ Start the development server:
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 in your browser.
+
+Admin dashboard: http://localhost:3000/admin
 
 ## Production Build
 
